@@ -180,7 +180,7 @@ curl -X POST http://localhost:5000/chat \
 
 ---
 
-## Артефакты для сдачи
+## Артефакты  
 
 - [x] Код в репозитории (`/home/sova/my_llm_service`)
 - [x] README.md с инструкцией по запуску
