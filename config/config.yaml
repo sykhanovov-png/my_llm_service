@@ -1,0 +1,46 @@
+# Конфигурация сервиса my_llm_service.
+# Любое значение может быть переопределено переменной окружения (.env).
+# В скобках указано имя соответствующей переменной окружения.
+
+gigachat:
+  key: "" # GIGA_CHAT_KEY — base64(client_id:client_secret)
+  access_token: "" # GIGA_ACCESS_TOKEN — прямой токен (обход OAuth)
+  scope: "GIGACHAT_API_PERS" # GIGA_SCOPE
+  model: "GigaChat" # GIGA_MODEL
+  verify_ssl: true # GIGA_VERIFY_SSL (не отключайте в проде!)
+  temperature: 0.7 # LLM_TEMPERATURE
+  max_tokens: 2048 # LLM_MAX_TOKENS
+  timeout: 10 # LLM_TIMEOUT (сек)
+
+llm:
+  max_retries: 3 # LLM_MAX_RETRIES — количество попыток (2–3)
+  retry_base_delay: 1 # LLM_RETRY_DELAY — база экспоненциального backoff (сек)
+  retry_max_delay: 30 # верхняя граница задержки между попытками (сек)
+
+cache:
+  ttl: 600 # CACHE_TTL — время жизни записи кеша (сек, 10 минут)
+  max_size: 1000 # CACHE_MAX_SIZE — максимальное число записей (0 = без лимита)
+
+server:
+  host: "127.0.0.1" # FLASK_HOST (для доступа извне задайте 0.0.0.0 или reverse proxy)
+  port: 5000 # FLASK_PORT
+  env: "production" # FLASK_ENV — debug включается только при "development"
+  max_content_length: 16384 # MAX_CONTENT_LENGTH — максимальный размер тела запроса (байт)
+
+logging:
+  level: "INFO" # LOG_LEVEL
+  file: "app.log" # LOG_FILE
+  json: true # LOG_JSON — структурированные логи в формате JSON
+
+fallback:
+  message: "Сервис временно недоступен, попробуйте позже."
+
+# Периметр безопасности
+security:
+  api_key: "" # API_KEY — если задан, требуется заголовок X-API-Key
+  rate_limit: 60 # RATE_LIMIT — число запросов на окно (0 = без лимита)
+  rate_window: 60 # RATE_WINDOW — размер окна в секундах
+
+# Доступные сценарии бизнес-логики (см. llm/prompts.py)
+scenarios:
+  default: "chat"
