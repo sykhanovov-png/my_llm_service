@@ -341,3 +341,14 @@ curl -k -X POST https://ngw.devices.sberbank.ru:9443/api/v2/oauth \
 ```
 
 Ответ: `{"access_token": "...", "expires_at": <unix_ms>}`
+
+![0](docs/images/0.png)
+![0](docs/images/01-success.png)
+![0](docs/images/02_0-validation-error.png)
+![0](docs/images/02_1-validation-error.png)
+![0](docs/images/02_2-validation-error.png)
+![0](docs/images/03_0-fallback.png)
+![0](docs/images/03_1-fallback.png)
+![0](docs/images/04_0-cache-hit.png)
+![0](docs/images/04_1-cache-hit.png)
+![0](docs/images/04_2-cache-hit.png)
